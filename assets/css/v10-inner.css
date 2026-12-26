@@ -1,0 +1,162 @@
+/* v10 内页：页头、图带、正文、表格、目录、404 */
+/* ---------- 页头 ---------- */
+.ph{background:var(--paper2);border-bottom:1px solid var(--line);padding:54px 0 46px}
+.ph-in{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:end}
+.ph-k{font:500 11.5px/1 var(--mono);letter-spacing:.2em;color:var(--rose);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.ph-k::before{content:"";width:26px;height:1px;background:var(--rose)}
+.ph h1{font-size:clamp(28px,3.4vw,44px);line-height:1.22;font-weight:800;letter-spacing:-.015em}
+.ph-lead{margin-top:14px;max-width:680px;font-size:15.6px;color:var(--mute)}
+.ph-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.ph-facts>div{background:var(--paper);padding:16px 18px}
+.ph-facts dt{font:500 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--mute);margin-bottom:8px}
+.ph-facts dd{font-size:14.6px;font-weight:600}
+
+/* ---------- 图带 ---------- */
+.strip{position:relative;height:clamp(240px,30vw,340px);overflow:hidden;background:#0B0E18}
+.strip-track{position:relative;height:100%}
+.strip-i{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;margin:0}
+.strip-i.on{opacity:1}
+.strip-i img{width:100%;height:100%;object-fit:cover;filter:saturate(.66) contrast(1.05) brightness(.86)}
+.strip-i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,24,.18),rgba(11,14,24,.72))}
+.strip-i figcaption{position:absolute;z-index:2;right:32px;bottom:20px;max-width:60%;text-align:right;color:#fff;font-size:13.4px;letter-spacing:.02em;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.strip-dots{position:absolute;z-index:3;left:32px;bottom:20px;display:flex;gap:8px}
+.strip-dots button{width:26px;height:3px;background:rgba(255,255,255,.35);border:0;padding:0;cursor:pointer;transition:.2s}
+.strip-dots button.on{background:var(--rose);width:44px}
+
+/* ---------- 正文块 ---------- */
+.blk{padding:64px 0}
+.blk-white{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1.45fr .85fr;gap:48px;align-items:start}
+.two.rev{grid-template-columns:.85fr 1.45fr}
+.prose h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.01em;margin-bottom:16px}
+.prose h3{font-size:18px;margin:28px 0 10px;font-weight:700}
+.prose p{font-size:15.4px;color:var(--ink2);margin-bottom:15px}
+.prose p strong{font-weight:700;color:var(--ink)}
+.prose ul.dot{margin:0 0 18px;padding-left:2px}
+.prose ul.dot li{position:relative;padding-left:18px;font-size:15px;color:var(--ink2);margin-bottom:9px}
+.prose ul.dot li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;background:var(--rose)}
+.quote{border-left:3px solid var(--rose);background:#F1EDE2;padding:18px 22px;font-size:15px;color:var(--ink2);margin:0 0 18px}
+
+/* ---------- 资料表 ---------- */
+.dtable{width:100%;border-collapse:collapse;font-size:14.6px;background:var(--paper2)}
+.dtable caption{text-align:left;font:500 11.5px/1 var(--mono);letter-spacing:.14em;color:var(--mute);padding-bottom:14px}
+.dtable th{background:var(--ink);color:#fff;font-weight:600;font-size:13px;text-align:left;padding:12px 14px;letter-spacing:.04em}
+.dtable td{border-bottom:1px solid var(--line);padding:13px 14px;vertical-align:top}
+.dtable tbody tr:nth-child(even) td{background:#F3EFE5}
+.dtable td b{font-weight:600}
+
+/* ---------- 侧栏 ---------- */
+.side{display:flex;flex-direction:column;gap:18px}
+.side-box{background:var(--paper2);border:1px solid var(--line);padding:26px 24px}
+.side-box h3{font-size:16.5px;margin-bottom:12px}
+.side-box p{font-size:14px;color:var(--mute);margin-bottom:12px}
+.side-box .s-tel{display:block;font:800 25px/1.2 var(--mono);color:var(--ink);margin:4px 0 6px}
+.side-box .s-tel:hover{color:var(--rose)}
+.side-dark{background:var(--navy);border-color:var(--navy);color:#EFEBE3}
+.side-dark h3{color:#fff}
+.side-dark p{color:#B6BCC9}
+.side-dark .s-tel{color:#fff}
+.side-dark .s-tel:hover{color:#FF7FA8}
+.side-list li{border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+.side-list li:first-child{border-top:0}
+.side-list a{display:flex;justify-content:space-between;gap:10px;color:var(--ink2)}
+.side-list a:hover{color:var(--rose)}
+.side-list span{color:#B4AEA2;font-family:var(--mono);font-size:12px}
+
+/* ---------- 文章页 ---------- */
+.art{padding:54px 0 64px}
+.art-in{display:grid;grid-template-columns:minmax(0,760px) 1fr;gap:52px;align-items:start}
+.art-meta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font:400 12.5px/1 var(--mono);color:var(--mute);margin-bottom:16px;letter-spacing:.06em}
+.art-meta b{color:var(--rose);font-weight:600;letter-spacing:.12em}
+.art h1{font-size:clamp(24px,2.8vw,34px);line-height:1.35;font-weight:800;letter-spacing:-.01em;margin-bottom:22px}
+.art-body p{font-size:16px;line-height:1.95;color:var(--ink2);margin-bottom:18px}
+.art-body p:first-of-type{font-size:16.6px;color:var(--ink)}
+.art-tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.art-tags a{font-size:12.6px;padding:6px 11px;border:1px solid var(--line);color:var(--mute)}
+.art-tags a:hover{border-color:var(--rose);color:var(--rose)}
+.art-nav{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.art-nav a{background:var(--paper2);padding:18px 20px;font-size:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.art-nav a:hover{background:#fff}
+.art-nav span{font:500 11px/1 var(--mono);letter-spacing:.16em;color:var(--mute)}
+.art-nav b{font-weight:600;line-height:1.5}
+.art-nav .nx{text-align:right;align-items:flex-end}
+.rel li{border-top:1px solid var(--line);padding:10px 0;font-size:14px;line-height:1.6}
+.rel li:first-child{border-top:0;padding-top:0}
+.rel a:hover{color:var(--rose)}
+
+/* ---------- 客户故事列表 ---------- */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case{background:var(--paper2);border:1px solid var(--line);padding:24px 22px;display:flex;flex-direction:column;transition:.2s}
+.case:hover{border-color:var(--rose);box-shadow:0 10px 24px rgba(27,27,31,.06)}
+.case-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.case-num{font:700 15px/1 var(--mono);color:var(--rose)}
+.case-ind{font-size:11.8px;color:var(--mute);letter-spacing:.06em}
+.case h3{font-size:15.6px;line-height:1.6;font-weight:600;margin-bottom:10px}
+.case p{font-size:13.4px;color:var(--mute);margin-bottom:14px}
+.case-foot{margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:#9A948A;border-top:1px solid var(--line);padding-top:11px}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filter a{padding:7px 13px;border:1px solid var(--line);font-size:13.2px;color:var(--ink2);background:var(--paper2)}
+.filter a.on,.filter a:hover{border-color:var(--rose);color:var(--rose)}
+.pager{display:flex;justify-content:center;gap:8px;margin-top:38px;font-size:13.6px}
+.pager a,.pager span{min-width:38px;height:38px;line-height:36px;text-align:center;border:1px solid var(--line);background:var(--paper2);padding:0 10px}
+.pager .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pager a:hover{border-color:var(--rose);color:var(--rose)}
+
+/* ---------- 目录页 ---------- */
+.dir-blk{margin-bottom:34px}
+.dir-blk h2{font-size:19px;font-weight:700;margin-bottom:6px}
+.dir-blk>p{font-size:13.6px;color:var(--mute);margin-bottom:14px}
+.dir-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.dir-grid a{background:var(--paper2);padding:11px 14px;font-size:13.8px;color:var(--ink2);display:flex;justify-content:space-between;gap:8px}
+.dir-grid a:hover{color:var(--rose);background:#fff}
+.dir-grid a span{font-size:11.5px;color:#B4AEA2;font-family:var(--mono)}
+
+/* ---------- 404 ---------- */
+.e404{min-height:64vh;display:flex;align-items:center;justify-content:center;padding:80px 24px;text-align:center}
+.e404 .e404-num{margin-bottom:0;font-family:var(--sans);font-weight:800;font-size:clamp(96px,15vw,176px);line-height:.9;color:transparent;-webkit-text-stroke:1.6px var(--rose);letter-spacing:-.05em}
+.e404 h1{font-size:22px;font-weight:700;margin:18px 0 10px}
+.e404 p{font-size:14.6px;color:var(--mute);margin-bottom:26px}
+.e404-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- 地图/到访 ---------- */
+.visit{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.visit-card{border:1px solid var(--line);background:var(--paper2);padding:26px 24px}
+.visit-card h3{font-size:18px;margin-bottom:4px}
+.visit-card .vc-city{font:500 11.5px/1 var(--mono);letter-spacing:.18em;color:var(--rose);margin-bottom:10px}
+.visit-card p{font-size:14.4px;color:var(--mute);margin-bottom:6px}
+.visit-card .vc-tel{font:700 20px/1.4 var(--mono);color:var(--ink);display:inline-block;margin-top:8px}
+.visit-card .vc-tel:hover{color:var(--rose)}
+.visit-card ul li{font-size:13.8px;color:var(--ink2);padding:6px 0;border-top:1px dotted var(--line)}
+
+@media(max-width:1180px){
+  .cases{grid-template-columns:1fr 1fr}
+  .art-in{grid-template-columns:minmax(0,1fr) 300px;gap:34px}
+}
+@media(max-width:980px){
+  .ph{padding:38px 0 34px}
+  .ph-in{grid-template-columns:1fr;gap:24px}
+  .ph h1{font-size:26px}
+  .two,.two.rev,.art-in{grid-template-columns:1fr;gap:32px}
+  .blk{padding:44px 0}
+  .strip{height:220px}
+  .strip-i figcaption{right:16px;left:16px;max-width:none;text-align:left;bottom:44px;font-size:12.4px}
+  .strip-dots{left:16px;bottom:16px}
+  .cases,.dir-grid,.visit{grid-template-columns:1fr}
+  .art{padding:36px 0 48px}
+  .art h1{font-size:23px}
+  /* 表格卡片化 */
+  .dtable thead{display:none}
+  .dtable,.dtable tbody,.dtable tr,.dtable td{display:block;width:100%}
+  .dtable caption{display:block;width:100%}
+  .dtable tr{border:1px solid var(--line);margin-bottom:12px;background:var(--paper2);padding:6px 4px}
+  .dtable td{border:0;padding:8px 14px;display:grid;grid-template-columns:84px 1fr;gap:10px;font-size:14px}
+  .dtable td::before{content:attr(data-l);color:var(--mute);font-size:12.5px}
+  .dtable tbody tr:nth-child(even) td{background:transparent}
+}
+@media(max-width:640px){
+  .art-nav{grid-template-columns:1fr}
+  .art-nav .nx{text-align:left}
+  .ph-facts{grid-template-columns:1fr}
+}
+
+
